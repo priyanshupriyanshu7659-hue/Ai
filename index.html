@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My AI Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+    }
+    #chatbox {
+      width: 90%;
+      max-width: 500px;
+      margin: auto;
+      margin-top: 30px;
+    }
+    #messages {
+      height: 400px;
+      overflow-y: auto;
+      background: #1e293b;
+      padding: 10px;
+      border-radius: 10px;
+    }
+    input {
+      width: 70%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    button {
+      padding: 10px;
+      background: #38bdf8;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🤖 My AI Assistant</h2>
+
+<div id="chatbox">
+  <div id="messages"></div>
+  <input type="text" id="userInput" placeholder="Type your message...">
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+async function sendMessage() {
+  let input = document.getElementById("userInput").value;
+  let messages = document.getElementById("messages");
+
+  messages.innerHTML += "<p><b>You:</b> " + input + "</p>";
+
+  let response = await fetch("YOUR_BACKEND_LINK", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: input })
+  });
+
+  let data = await response.json();
+  messages.innerHTML += "<p><b>AI:</b> " + data.reply + "</p>";
+}
+</script>
+
+</body>
+</html>
